@@ -59,6 +59,15 @@ python -m src.main
 - [Estrategia Sharps](docs/reporte_estrategia_sharps.md)
 - [Bookmakers Disponibles](docs/bookmakers-disponibles.md)
 
+### Investigación Previa
+
+Documentos de análisis y estudio previo que fundamentan las decisiones de diseño:
+
+- [Estudio de Eficiencia de Mercados](docs/research/estudio-eficiencia-mercados.md) - Análisis técnico sobre mercados de apuestas y oráculos
+- [Ranking Sharpness NFL](docs/research/ranking-sharpness-nfl.md) - Comparativa de bookmakers sharps para NFL
+- [Análisis Comparativo de Sharps](docs/research/analisis-comparativo-sharps.md) - Informe técnico sobre Circa, Pinnacle, FanDuel y DraftKings
+- [Pre-diseño Value Betting](docs/research/prediseno-value-betting.md) - Documento de diseño inicial del sistema
+
 ## Fórmula de Detección de Valor
 
 ```
