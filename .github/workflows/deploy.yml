@@ -1,0 +1,39 @@
+# GitHub Actions - Deploy Workflow
+#
+# Triggers:
+#   - Push to main (after CI passes)
+#
+# Jobs:
+#   - Build Docker image
+#   - Deploy to production server
+#
+# TODO: Implementar en Fase 8.4
+# Requiere configurar secrets:
+#   - SERVER_HOST
+#   - SERVER_USER
+#   - SERVER_SSH_KEY
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    needs: [] # Add CI job dependency when implemented
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Build Docker image
+        run: docker build -t value-betting:${{ github.sha }} .
+      
+      - name: Deploy to server
+        run: |
+          echo "TODO: Implement deployment"
+          # ssh ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }} << 'EOF'
+          #   cd /opt/value-betting
+          #   docker pull value-betting:latest
+          #   docker compose up -d
+          # EOF
