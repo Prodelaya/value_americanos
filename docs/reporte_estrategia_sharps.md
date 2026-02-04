@@ -87,16 +87,21 @@ El Arb% determina el nivel de confianza y stake:
 
 ---
 
-## 4. Disponibilidad de Datos (API RapidAPI)
+## 4. Disponibilidad de Datos (APIs RapidAPI)
 
-✅ **Confirmado en tu API (`odds-api1.p.rapidapi.com`):**
+✅ **Estrategia dual de APIs:**
 
-| Sharp | Slug | Disponible |
-|-------|------|------------|
-| Circa Sports | `circasports` | ✅ |
-| Pinnacle | `pinnacle` | ✅ |
-| FanDuel | `fanduel` | ✅ |
-| DraftKings | `draftkings` | ✅ (no usado) |
+| Sharp | API | Slug | Free Tier |
+|-------|-----|------|-----------|
+| Pinnacle | PinBook Odds | `pinnacle` | 550 req/mes (~18/día) |
+| Circa Sports | Odds-API.io | `Circa` | 100 req/día |
+| FanDuel | Odds-API.io | `FanDuel` | 100 req/día |
+
+> **Hosts RapidAPI:**
+> - Odds-API.io: `odds-api1.p.rapidapi.com`
+> - PinBook: `pinbook-odds.p.rapidapi.com`
+
+**Límites Free Tier combinados:** ~118 req/día (suficiente para desarrollo/testing)
 
 ---
 

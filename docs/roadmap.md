@@ -79,8 +79,9 @@ FASE 0 → FASE 1 → FASE 3 ──┘
 |----------|-------------|
 | `DATABASE_URL` | Conexión PostgreSQL |
 | `REDIS_URL` | Conexión Redis |
-| `RAPIDAPI_KEY` | API key de RapidAPI |
-| `RAPIDAPI_HOST` | Host de la API (odds-api1.p.rapidapi.com) |
+| `RAPIDAPI_KEY` | API key de RapidAPI (compartida) |
+| `ODDS_API_IO_HOST` | Host Odds-API.io (odds-api1.p.rapidapi.com) |
+| `PINBOOK_HOST` | Host PinBook (pinbook-odds.p.rapidapi.com) |
 | `TELEGRAM_BOT_TOKEN` | Token del bot de Telegram |
 | `TELEGRAM_CHAT_ID` | ID del chat para alertas |
 | `VERSUS_POLLING_INTERVAL` | Intervalo de scraping Versus (segundos) |
@@ -289,9 +290,9 @@ FASE 0 → FASE 1 → FASE 3 ──┘
 
 ---
 
-## FASE 3: Cliente RapidAPI
+## FASE 3: Clientes API (Odds-API.io + PinBook)
 
-> **Objetivo:** Obtener cuotas sharps con rate limiting y caché
+> **Objetivo:** Obtener cuotas sharps con rate limiting y caché usando estrategia dual de APIs
 
 ### Tareas
 
@@ -303,7 +304,8 @@ FASE 0 → FASE 1 → FASE 3 ──┘
 - Logging de requests/responses
 
 **Consideraciones:**
-- Rate limit tier gratuito: 1000 req/hora (pero solo 200/mes total)
+- **Odds-API.io:** 100 req/día (tier gratuito) - Circa, bookies españolas
+- **PinBook:** 550 req/mes (~18/día) - Pinnacle detallado
 - Usar httpx por mejor rendimiento que aiohttp
 - Implementar circuit breaker para errores consecutivos
 
@@ -317,10 +319,10 @@ FASE 0 → FASE 1 → FASE 3 ──┘
 - Parsear respuestas a modelos de dominio
 
 **Información para el equipo:**
-- Documentación completa en `docs/api-documentation.md`
-- Endpoints relevantes en `docs/guia-endpoints-proyecto.md`
-- Bookmakers sharps: `pinnacle`, `circasports`
-- Sport ID NBA: `18`
+- Odds-API.io: `/v3/events`, `/v3/odds` - Circa, bookies españolas
+- PinBook: `/kit/v1/markets`, `/kit/v1/sports` - Pinnacle
+- Ver `docs/api-documentation/` para documentación completa
+- Sport ID NBA: `basketball` (Odds-API.io) / `4` (PinBook)
 
 **Consideraciones:**
 - Solo pedir bookmakers necesarios (reduce tamaño respuesta)
@@ -719,23 +721,29 @@ value_americanos/
 
 ---
 
-## Consideraciones para Tier Gratuito (200 req/mes)
+## Consideraciones para Tier Gratuito
 
 > [!CAUTION]
-> Con solo 200 requests/mes, el desarrollo debe ser estratégico.
+> Con ~118 requests/día combinados, el desarrollo debe ser estratégico.
+
+**Límites Free Tier:**
+| API | Límite | Uso recomendado |
+|-----|--------|----------------|
+| Odds-API.io | 100 req/día | Circa, bookies españolas |
+| PinBook | 550 req/mes (~18/día) | Pinnacle (reservar para validación) |
 
 ### Estrategia por Fase
 
-| Fase | Estrategia con API |
-|------|-------------------|
-| 0-2 | No se necesita RapidAPI |
-| 3 | Implementar con mocks, 2-3 requests reales para validar |
+| Fase | Estrategia con APIs |
+|------|---------------------|
+| 0-2 | No se necesitan APIs |
+| 3 | Implementar con mocks, 5-10 requests reales para validar |
 | 4-6 | Usar datos cacheados de pruebas |
-| 7 | Reservar 10-20 requests para tests E2E |
+| 7 | Reservar 20-30 requests para tests E2E |
 
 ### Producción
 
-- Considerar upgrade a Ultra ($49/mes, 50K requests)
+- Considerar upgrade a Odds-API.io Pro ($49/mes) o PinBook Pro ($10/mes)
 - Sin upgrade: sistema funcionará pero con detección limitada
 
 ---

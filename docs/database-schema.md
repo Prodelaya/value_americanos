@@ -90,7 +90,7 @@ CREATE TABLE bookmakers (
     is_soft BOOLEAN DEFAULT false,
     
     -- Fuente de datos
-    source VARCHAR(20) NOT NULL,  -- 'rapidapi', 'scraping', 'both'
+    source VARCHAR(20) NOT NULL,  -- 'odds-api-io', 'pinbook', 'scraping', 'both'
     
     -- Metadata
     has_live_odds BOOLEAN DEFAULT false,
@@ -106,9 +106,22 @@ CREATE INDEX idx_bookmakers_sharp ON bookmakers(is_sharp) WHERE is_sharp = true;
 CREATE INDEX idx_bookmakers_soft ON bookmakers(is_soft) WHERE is_soft = true;
 
 -- Datos iniciales
+-- Fuentes: 'odds-api-io' (Odds-API.io), 'pinbook' (PinBook), 'scraping' (Versus scraper)
 INSERT INTO bookmakers (name, slug, is_sharp, is_soft, source) VALUES
-    ('Pinnacle Sports', 'pinnacle', true, false, 'rapidapi'),
-    ('Circa Sports', 'circasports', true, false, 'rapidapi'),
+    -- Sharps
+    ('Pinnacle Sports', 'pinnacle', true, false, 'pinbook'),
+    ('Circa Sports', 'Circa', true, false, 'odds-api-io'),
+    -- Softs americanas (Odds-API.io)
+    ('FanDuel', 'FanDuel', false, true, 'odds-api-io'),
+    ('DraftKings', 'DraftKings', false, true, 'odds-api-io'),
+    ('Bet365', 'Bet365', false, true, 'odds-api-io'),
+    -- Softs españolas (Odds-API.io)
+    ('Betfair ES', 'Betfair ES', false, true, 'odds-api-io'),
+    ('Luckia ES', 'Luckia ES', false, true, 'odds-api-io'),
+    ('Bwin ES', 'Bwin ES', false, true, 'odds-api-io'),
+    ('LeoVegas ES', 'LeoVegas ES', false, true, 'odds-api-io'),
+    ('PAF ES', 'PAF ES', false, true, 'odds-api-io'),
+    -- Scraping
     ('Versus', 'versus', false, true, 'scraping');
 ```
 

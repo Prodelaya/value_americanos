@@ -14,10 +14,14 @@
                            │
                            ▼
 ┌─────────────────────────────────────────────────────────────┐
-│  RAPIDAPI (odds-api1.p.rapidapi.com)                        │
-│  Consultar: Circa Sports + Pinnacle (first-come)           │
-│  sportId: 18 (Basketball)                                   │
-└──────────────────────────┬──────────────────────────────────┘
+│  ODDS-API.IO (odds-api1.p.rapidapi.com)                      │
+│  Consultar: Circa Sports, bookies españolas                 │
+│  Free tier: 100 req/día                                      │
+├─────────────────────────────────────────────────────────────┤
+│  PINBOOK ODDS (pinbook-odds.p.rapidapi.com)                  │
+│  Consultar: Pinnacle (datos detallados)                     │
+│  Free tier: 550 req/mes (~18/día)                            │
+└─────────────────────────────────────────────────────────────┘
                            │
                            ▼
 ┌─────────────────────────────────────────────────────────────┐
@@ -228,18 +232,31 @@ SPORT_CONFIG = {
 
 ## Verificación Necesaria
 
-### RapidAPI - Confirmar Disponibilidad NBA
+### APIs - Confirmar Disponibilidad NBA
 
+**Odds-API.io:**
 ```bash
-# Verificar endpoints para NBA
-GET /tournaments?sportId=18
-# → Buscar tournamentId de la NBA
+# Verificar deportes disponibles
+curl "https://api.odds-api.io/v3/sports"
 
-GET /fixtures?sportId=18&from=2026-02-03&to=2026-02-03
-# → Confirmar que devuelve partidos NBA
+# Verificar eventos NBA
+curl "https://api.odds-api.io/v3/events?apiKey=KEY&sport=basketball&league=usa-nba"
 
-GET /bookmakers
-# → Confirmar Circa y Pinnacle disponibles para basketball
+# Verificar bookmakers disponibles
+curl "https://api.odds-api.io/v3/bookmakers"
+```
+
+**PinBook Odds:**
+```bash
+# Headers requeridos:
+# x-rapidapi-key: YOUR_KEY
+# x-rapidapi-host: pinbook-odds.p.rapidapi.com
+
+# Verificar deportes (Basketball = sport_id 4)
+GET /kit/v1/sports
+
+# Verificar mercados NBA
+GET /kit/v1/markets?sport_id=4&is_have_odds=true
 ```
 
 ---
